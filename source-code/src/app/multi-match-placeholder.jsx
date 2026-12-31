@@ -1,0 +1,4 @@
+"use client";
+import {useEffect} from "react";
+export default function MultiMatchPlaceholder(){useEffect(()=>{if(location.pathname!=="/")return;let selected=false;function install(){const s=document.getElementById("lf-match-count");if(!s||s.dataset.placeholderInstalled)return;s.dataset.placeholderInstalled="true";const opt=document.createElement("option");opt.value="";opt.textContent="";opt.disabled=true;opt.hidden=true;s.insertBefore(opt,s.firstChild);s.value="";s.required=true;const form=s.closest("form");if(form){form.addEventListener("submit",function(e){if(!s.value){e.preventDefault();e.stopImmediatePropagation();s.reportValidity()}},true)}s.addEventListener("change",()=>{selected=true},true)}
+install();const observer=new MutationObserver(()=>install());observer.observe(document.body,{childList:true,subtree:true});return()=>observer.disconnect()},[]);return null}

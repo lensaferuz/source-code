@@ -1,0 +1,1 @@
+"use client";import {useEffect} from "react";export default function RemoveOldHeader(){useEffect(()=>{const oldLabels=new Set(["LF","LENSA FERUZ","SPORTS PHOTOGRAPHY BOOKING"]);for(const el of document.querySelectorAll("body main *, body > div *")){if(el.children.length===0&&oldLabels.has(el.textContent.trim()))el.style.display="none"}},[]);return null}
